@@ -1,0 +1,520 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP runtime adapter > keeps the published MCP tool contract stable 1`] = `
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Compile current semantic context",
+    },
+    "description": "Compile policy-filtered current semantic context for one task and token budget.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "budgetTokens": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer",
+        },
+        "task": {
+          "minLength": 1,
+          "type": "string",
+        },
+      },
+      "required": [
+        "task",
+        "budgetTokens",
+      ],
+      "type": "object",
+    },
+    "name": "context.compile",
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "consideredRecords": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "estimatedTokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "records": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "current": {
+                "type": "boolean",
+              },
+              "entityId": {
+                "pattern": "^entity:\\/\\/.+$",
+                "type": "string",
+              },
+              "evidenceRefs": {
+                "items": {
+                  "type": "string",
+                },
+                "type": "array",
+              },
+              "id": {
+                "type": "string",
+              },
+              "importance": {
+                "type": "number",
+              },
+              "kind": {
+                "enum": [
+                  "state",
+                  "decision",
+                  "commitment",
+                  "event",
+                  "artifact",
+                  "relationship",
+                ],
+                "type": "string",
+              },
+              "relatedEntityIds": {
+                "items": {
+                  "pattern": "^entity:\\/\\/.+$",
+                  "type": "string",
+                },
+                "type": "array",
+              },
+              "text": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "id",
+              "entityId",
+              "kind",
+              "text",
+            ],
+            "type": "object",
+          },
+          "type": "array",
+        },
+        "relatedEntityIds": {
+          "items": {
+            "pattern": "^entity:\\/\\/.+$",
+            "type": "string",
+          },
+          "type": "array",
+        },
+        "resolution": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "none",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "status",
+              ],
+              "type": "object",
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "entityId": {
+                  "pattern": "^entity:\\/\\/.+$",
+                  "type": "string",
+                },
+                "entityType": {
+                  "type": "string",
+                },
+                "status": {
+                  "const": "resolved",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "status",
+                "entityId",
+                "entityType",
+              ],
+              "type": "object",
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "candidates": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "entityId": {
+                        "pattern": "^entity:\\/\\/.+$",
+                        "type": "string",
+                      },
+                      "entityType": {
+                        "type": "string",
+                      },
+                    },
+                    "required": [
+                      "entityId",
+                      "entityType",
+                    ],
+                    "type": "object",
+                  },
+                  "type": "array",
+                },
+                "status": {
+                  "const": "ambiguous",
+                  "type": "string",
+                },
+              },
+              "required": [
+                "status",
+                "candidates",
+              ],
+              "type": "object",
+            },
+          ],
+        },
+        "resolvedEntityIds": {
+          "items": {
+            "pattern": "^entity:\\/\\/.+$",
+            "type": "string",
+          },
+          "type": "array",
+        },
+        "schemaVersion": {
+          "const": "1",
+          "type": "string",
+        },
+      },
+      "required": [
+        "schemaVersion",
+        "resolution",
+        "records",
+        "resolvedEntityIds",
+        "relatedEntityIds",
+        "estimatedTokens",
+        "consideredRecords",
+      ],
+      "type": "object",
+    },
+    "title": undefined,
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false,
+      "title": "Apply state reconciliation",
+    },
+    "description": "Apply exactly one previously planned proposal digest after live re-validation.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "entityId": {
+          "pattern": "^entity:\\/\\/.+$",
+          "type": "string",
+        },
+        "proposalDigest": {
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "type": "string",
+        },
+      },
+      "required": [
+        "entityId",
+        "proposalDigest",
+      ],
+      "type": "object",
+    },
+    "name": "state.apply",
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "appliedCount": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "conflictCount": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "converged": {
+          "type": "boolean",
+        },
+        "entityId": {
+          "pattern": "^entity:\\/\\/.+$",
+          "type": "string",
+        },
+        "journalRunId": {
+          "type": "string",
+        },
+        "remainingMutationCount": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "schemaVersion": {
+          "const": "1",
+          "type": "string",
+        },
+      },
+      "required": [
+        "schemaVersion",
+        "entityId",
+        "appliedCount",
+        "converged",
+        "remainingMutationCount",
+        "conflictCount",
+      ],
+      "type": "object",
+    },
+    "title": undefined,
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": "Plan state reconciliation",
+    },
+    "description": "Plan policy-filtered state reconciliation without applying external mutations.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "entityId": {
+          "pattern": "^entity:\\/\\/.+$",
+          "type": "string",
+        },
+      },
+      "required": [
+        "entityId",
+      ],
+      "type": "object",
+    },
+    "name": "state.plan",
+    "outputSchema": {
+      "$defs": {
+        "__schema0": {
+          "anyOf": [
+            {
+              "type": "null",
+            },
+            {
+              "type": "boolean",
+            },
+            {
+              "type": "number",
+            },
+            {
+              "type": "string",
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/__schema0",
+              },
+              "type": "array",
+            },
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/__schema0",
+              },
+              "propertyNames": {
+                "type": "string",
+              },
+              "type": "object",
+            },
+          ],
+        },
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "canonical": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "observedAt": {
+                "type": "string",
+              },
+              "property": {
+                "type": "string",
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "externalId": {
+                    "type": "string",
+                  },
+                  "provider": {
+                    "type": "string",
+                  },
+                  "revision": {
+                    "type": "string",
+                  },
+                },
+                "required": [
+                  "provider",
+                  "externalId",
+                ],
+                "type": "object",
+              },
+              "value": {
+                "$ref": "#/$defs/__schema0",
+              },
+            },
+            "required": [
+              "property",
+              "value",
+              "source",
+              "observedAt",
+            ],
+            "type": "object",
+          },
+          "propertyNames": {
+            "type": "string",
+          },
+          "type": "object",
+        },
+        "conflicts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "candidates": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "externalId": {
+                      "type": "string",
+                    },
+                    "observedAt": {
+                      "type": "string",
+                    },
+                    "provider": {
+                      "type": "string",
+                    },
+                    "value": {
+                      "$ref": "#/$defs/__schema0",
+                    },
+                  },
+                  "required": [
+                    "provider",
+                    "externalId",
+                    "value",
+                    "observedAt",
+                  ],
+                  "type": "object",
+                },
+                "type": "array",
+              },
+              "property": {
+                "type": "string",
+              },
+              "reason": {
+                "enum": [
+                  "ambiguous-authority",
+                  "ambiguous-freshest",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "property",
+              "reason",
+              "candidates",
+            ],
+            "type": "object",
+          },
+          "type": "array",
+        },
+        "digestAlgorithm": {
+          "const": "sha256",
+          "type": "string",
+        },
+        "entityId": {
+          "pattern": "^entity:\\/\\/.+$",
+          "type": "string",
+        },
+        "journalRunId": {
+          "type": "string",
+        },
+        "mutations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "baseRevision": {
+                "type": "string",
+              },
+              "canonicalProperty": {
+                "type": "string",
+              },
+              "externalId": {
+                "type": "string",
+              },
+              "externalPath": {
+                "type": "string",
+              },
+              "nextValue": {
+                "$ref": "#/$defs/__schema0",
+              },
+              "previousValue": {
+                "$ref": "#/$defs/__schema0",
+              },
+              "provider": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "provider",
+              "externalId",
+              "externalPath",
+              "canonicalProperty",
+              "nextValue",
+            ],
+            "type": "object",
+          },
+          "type": "array",
+        },
+        "proposalDigest": {
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "type": "string",
+        },
+        "schemaVersion": {
+          "const": "1",
+          "type": "string",
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "blocked",
+            "noop",
+          ],
+          "type": "string",
+        },
+      },
+      "required": [
+        "schemaVersion",
+        "entityId",
+        "status",
+        "digestAlgorithm",
+        "proposalDigest",
+        "canonical",
+        "mutations",
+        "conflicts",
+      ],
+      "type": "object",
+    },
+    "title": undefined,
+  },
+]
+`;
