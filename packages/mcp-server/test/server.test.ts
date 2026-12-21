@@ -315,6 +315,27 @@ describe("MCP runtime adapter", () => {
     });
   });
 
+  it("keeps the published MCP tool contract stable", async () => {
+    // A dependency update that changes tool names, descriptions, schemas or
+    // annotations shows up here as a snapshot diff instead of reaching clients.
+    const providers = stateProviders();
+    const client = await connect(host(providers), alice, contextGateway());
+
+    const listed = await client.listTools();
+    const contract = [...listed.tools]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((tool) => ({
+        name: tool.name,
+        title: tool.title,
+        description: tool.description,
+        inputSchema: tool.inputSchema,
+        outputSchema: tool.outputSchema,
+        annotations: tool.annotations,
+      }));
+
+    expect(contract).toMatchSnapshot();
+  });
+
   it("delegates context.compile to the configured gateway with the server principal", async () => {
     const providers = stateProviders();
     const calls: ContextGatewayCall[] = [];
